@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三角形のツリー スモールステップ解説</title>
+<meta name="claude:search" content="小学3年生向けの算数解説ページ。正三角形3枚を重ねたクリスマスツリーのまわりの長さを、問題提示のあと9つのステップでボタンを押しながら考えていく。図形の辺が色付きでなぞられ、長さを1本ずつたし算できる。電子黒板向けの白背景で、文字が大きい。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111a2b;--sub:#5a6575;--navy:#1a3250;--green:#2e7d32;--leaf:#a8d5a0;--gold:#f0a800;--red:#d32f2f;--blue:#1e5fc8;--orange:#e67700;--soft:#fff8e1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:clamp(18px,1.9vw,26px)/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#fff;color:var(--navy);padding:12px 18px 8px;border-bottom:4px solid var(--green)}
+header div{max-width:1400px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header b{background:var(--gold);color:#111;border-radius:99px;padding:2px 16px;font-size:.8em}
+header h1{margin:0;font-size:clamp(28px,3.4vw,48px);line-height:1.1}
+nav{max-width:1400px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+nav button{width:52px;height:52px;border-radius:50%;border:3px solid var(--green);background:#fff;color:var(--ink);font-weight:900;font-size:22px}
+nav button.on{background:var(--green);color:#fff}
+nav button.done{background:var(--leaf)}
+</style>
+<header><div><h1>三角形のツリー</h1></div></header>
+<nav id="dots"></nav>
+
+<style>
+main{max-width:1400px;margin:10px auto 20px;padding:0 16px}
+.card{background:#fff;padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
+@media(max-width:720px){.card{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;max-height:68vh;display:block}
+.step{font-size:.85em;color:var(--green);font-weight:900}
+h2{margin:2px 0 12px;font-size:clamp(28px,3.2vw,46px);line-height:1.25}
+.txt p{margin:0 0 12px}
+.q{background:var(--soft);border:4px solid var(--gold);border-radius:18px;padding:14px 18px;font-weight:900;margin:14px 0}
+.ch{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.ch button,.act{min-height:60px;padding:6px 26px;border-radius:16px;border:3px solid var(--navy);background:#fff;color:var(--ink);font-weight:900;font-size:1em}
+table{border-collapse:collapse;font-weight:900;margin:10px 0}td,th{border:3px solid var(--navy);padding:6px 16px;text-align:center}th{background:var(--soft)}
+.act{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ok{color:var(--green);font-weight:900}.ng{color:var(--red);font-weight:900}
+.fb{min-height:1.7em}
+.eq{font-size:1.2em;font-weight:900;margin:8px 0;line-height:1.5}
+.c4{color:var(--blue)}.c2{color:var(--red)}.c1{color:var(--orange)}
+.big{font-size:clamp(48px,6vw,80px);font-weight:900;color:var(--red);line-height:1.1}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.pager button{min-height:64px;padding:6px 36px;border-radius:99px;border:0;font-weight:900;font-size:26px;background:var(--green);color:#fff}
+.pager button:disabled{opacity:.25;cursor:default}
+#prev{background:var(--sub)}
+.tot{font-size:1.25em;font-weight:900}
+.note{font-size:15px;color:var(--sub)}
+.s7g{transition:transform 1.4s ease}.s7T{transform:translateY(-130px)}.s7M{transform:translateY(-50px)}.s7B{transform:translateY(30px)}.card.p1 .s7g{transform:none}
+.s7l{transition:opacity .4s}.card.p1 .s7l{opacity:0}
+.card.p1 .s7tri{stroke-opacity:0;transition:stroke-opacity 0s 1.4s}
+.s7out,.s7i{opacity:0}.card.p1 .s7out,.card.p1 .s7i{opacity:1;transition:opacity 0s 1.4s,transform 1.4s ease}
+.s7i polygon{stroke:var(--green);stroke-width:4;transition:stroke .4s,stroke-width .4s}
+.card.p2 .s7i1 polygon,.card.p4 .s7i2 polygon{stroke:var(--red);stroke-width:9}
+.card.p2:not(.p3) .s7i1,.card.p4:not(.p5) .s7i2{animation:s7bl .5s 3}@keyframes s7bl{50%{opacity:.15}}
+.card.p3 .s7i1,.card.p5 .s7i2{transform:translateX(-180px)}
+.s7m1,.s7m2{opacity:0;transition:opacity .5s 1s}.card.p3 .s7m1,.card.p5 .s7m2{opacity:1}
+.card.p6 .s7out{stroke-width:10}
+.s7t{display:none;margin:0 0 8px}.card.p1 .s7t1,.card.p2 .s7t2,.card.p3 .s7t3,.card.p4 .s7t4,.card.p5 .s7t5,.card.p6 .s7t6{display:block}
+</style>
+<main>
+  <div class="card">
+    <div id="fig"></div>
+    <div class="txt" id="txt"></div>
+  </div>
+  <div class="pager"><button id="prev">もどる</button><button id="next">つぎへ</button></div>
+</main>
+
+<script>
+{
+const h=138.56, T=122.8, M=T+h/2, B=M+h/2, cx=180;
+const y1=T+h, y2=M+h, y3=B+h; // 261.4, 330.7, 400
+const tri=(top)=>`${cx},${top} ${cx+80},${top+h} ${cx-80},${top+h}`;
+const outline=`M${cx},${T} L260,${y1} L220,${y1} L260,${y2} L220,${y2} L260,${y3} L100,${y3} L140,${y2} L100,${y2} L140,${y1} L100,${y1} Z`;
+const col={4:'var(--blue)',2:'var(--red)',1:'var(--orange)'};
+// まわりの部品（てっぺんから時計回り）
+const R=[
+ {a:[cx,T],b:[260,y1],n:4,l:[248,182]},
+ {a:[260,y1],b:[220,y1],n:1,l:[285,y1+5]},
+ {a:[220,y1],b:[260,y2],n:2,l:[268,292]},
+ {a:[260,y2],b:[220,y2],n:1,l:[285,y2+5]},
+ {a:[220,y2],b:[260,y3],n:2,l:[268,362]},
+ {a:[260,y3],b:[100,y3],n:4,l:[cx,y3+28]}];
+const L=[4,3,2,1,0].map(i=>{const s=R[i];return{a:[360-s.b[0],s.b[1]],b:[360-s.a[0],s.a[1]],n:s.n,l:[360-s.l[0],s.l[1]]}});
+const SEG=[...R,...L]; // 11本
+const ov=(top)=>`${cx},${top} ${cx+40},${top+h/2} ${cx-40},${top+h/2}`;
+
+const tag=(x,y,t,c)=>`<g><rect x="${x-24}" y="${y-17}" width="48" height="24" rx="12" fill="var(--card)" stroke="${c}" stroke-width="2"/><text x="${x}" y="${y+1}" text-anchor="middle" font-size="15" font-weight="900" fill="${c}">${t}</text></g>`;
+const line=(s,c,w=6)=>`<line x1="${s.a[0]}" y1="${s.a[1]}" x2="${s.b[0]}" y2="${s.b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const svg=(inner,vb='20 95 320 345')=>`<svg viewBox="${vb}" role="img" aria-label="ツリーの図">${inner}</svg>`;
+const base=(o={})=>{
+  let s=[B,M,T].map(t=>`<polygon points="${tri(t)}" fill="var(--leaf)" fill-opacity="${o.solid?1:.75}" stroke="${o.thin?'var(--green)':'none'}" stroke-width="2"/>`).join('');
+  if(o.ov) s+=[M,T].map(t=>`<polygon points="${ov(t+h/2)}" fill="#ffe27a" stroke="var(--orange)" stroke-width="3" stroke-dasharray="${o.ovDash?'6 5':'0'}"/>`).join('');
+  if(o.dash) s+=[M,T].map(t=>`<polygon points="${ov(t+h/2)}" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="5 5"/>`).join('');
+  if(o.out) s+=`<path d="${outline}" fill="none" stroke="var(--green)" stroke-width="5" stroke-linejoin="round"/>`;
+  return s;
+};
+
+let st=0, k=0, k0=0, ans={};
+const S=[
+ // 0 問題
+ ()=>{const P=[{a:[100,y3],b:[260,y3],t:'4cm',l:[cx,y3+28]},{a:[140,y2],b:[220,y2],t:'2cm',l:[cx,y2+24]},{a:[140,y1],b:[220,y1],t:'2cm',l:[cx,y1+24]}];
+  let f=base({out:1})+[M,T].map(t=>`<polygon points="${ov(t+h/2)}" fill="#fff3c4" stroke="var(--green)" stroke-width="2" stroke-dasharray="5 5"/>`).join('');
+  P.slice(0,k0).forEach(p=>f+=line(p,'var(--red)',8)+tag(p.l[0],p.l[1],p.t,'var(--red)'));
+  return{f:svg(f,'20 95 320 360'),
+  t:`<div class="step">もんだい</div>
+  <p style="font-weight:900">1辺（ぺん）4cmの 正三角形の 紙（かみ）3まいを、たてに ずらして はり、ツリーを 作りました。<br>重なった ところは、どちらも 1辺2cmの 正三角形です。</p>
+  <div class="q" style="font-size:1.25em;text-align:center">ツリーの まわりの 長さは 何cm？</div>
+  <p>まず、自分で 考えて ノートに かきましょう。</p>
+  <button class="act" data-a="len" ${k0>=3?'disabled':''}>${['長さを 見る','つぎの 長さ','つぎの 長さ','ぜんぶ 見た'][k0]}</button>`}},
+ // 1
+ ()=>({f:svg(base({dash:1,out:1})+`<path id="tr" d="${outline}" fill="none" stroke="var(--red)" stroke-width="8" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><text x="${cx}" y="${y3+30}" text-anchor="middle" font-size="16" font-weight="900" fill="var(--ink)">4cm</text>`),
+  t:`<div class="step">ステップ1</div><h2>「ツリーのまわり」は、どこ？</h2>
+  <p>1辺（ぺん）4cmの正三角形を3まい、ずらしてはりました。</p>
+  <div class="q">ツリーのまわりを、指でなぞりましょう。</div>
+  <button class="act" data-a="trace">赤い線でたしかめる</button>
+  <p class="fb" id="fb"></p>`}),
+ // 2
+ ()=>({f:svg(`<polygon points="${tri(150)}" fill="var(--leaf)" stroke="var(--green)" stroke-width="5"/>`+tag(250,215,'4cm','var(--blue)')+tag(110,215,'4cm','var(--blue)')+tag(cx,150+h+28,'4cm','var(--blue)'),'20 120 320 210'),
+  t:`<div class="step">ステップ2</div><h2>まず、1まいだけ考えよう</h2>
+  <p>正三角形は、3つの辺（へん）の長さが、ぜんぶ同じです。</p>
+  <div class="q">1まいのまわりの長さは、何cm？</div>
+  <div class="ch">${[8,12,16].map(v=>`<button data-c="${v}" data-r="12">${v}cm</button>`).join('')}</div>
+  <p class="fb" id="fb"></p>`}),
+ // 3
+ ()=>({f:svg(base({out:1,dash:!ans.hide,ov:ans.hide,ovDash:1})),
+  t:`<div class="step">ステップ3</div><h2>3まいなら 36cm？</h2>
+  <p class="eq">12 × 3 ＝ 36（cm）</p>
+  <div class="q">ツリーのまわりも 36cm で いいでしょうか。</div>
+  <div class="ch"><button data-c="はい" data-r="いいえ">はい</button><button data-c="いいえ" data-r="いいえ">いいえ</button></div>
+  <p class="fb" id="fb"></p>`}),
+ // 4
+ ()=>({f:svg(base({ov:1,out:1})+
+   line({a:[140,y2],b:[220,y2]},'var(--red)',8)+tag(cx,y2+26,'2cm','var(--red)')+
+   line({a:[100,y2],b:[140,y2]},'var(--orange)',6)+line({a:[220,y2],b:[260,y2]},'var(--orange)',6)+
+   tag(75,y2+5,ans.s4?'1cm':'？','var(--orange)')+tag(285,y2+5,ans.s4?'1cm':'？','var(--orange)')),
+  t:`<div class="step">ステップ4</div><h2>よこの辺を 見よう</h2>
+  <p>黄色が 重なったところ。1辺2cmの 正三角形です。</p>
+  <p>まん中の 三角形の 下の辺は 4cm。<br>そのうち <b class="c2">赤い線の 2cm</b> は、重なりの 三角形の 下の辺です。</p>
+  <p class="eq">4cm ＝ <span class="c1">${ans.s4?1:'？'}</span> ＋ <span class="c2">2</span> ＋ <span class="c1">${ans.s4?1:'？'}</span></p>
+  <div class="q">左右に とび出た <span class="c1">オレンジの線</span>は、何cmと 何cm？</div>
+  <div class="ch">${['1cmと 1cm','1cmと 2cm','2cmと 2cm'].map(v=>`<button data-c="${v}" data-r="1cmと 1cm">${v}</button>`).join('')}</div>
+  <p class="fb" id="fb"></p>
+  ${ans.s4?'<p>ななめの 4cmの辺も、重なりで 2cmと 2cmに 分かれます。</p>':''}`}),
+ // 5
+ ()=>{let s=base({out:1}),tot=0;SEG.slice(0,k).forEach((g,i)=>{const cur=i===k-1;s+=(cur?line(g,'var(--red)',11):line(g,'var(--red)',4))+tag(g.l[0],g.l[1],g.n+'cm','var(--red)');tot+=g.n});
+  if(k<11)s+=`<circle cx="${SEG[k].a[0]}" cy="${SEG[k].a[1]}" r="8" fill="var(--gold)"/>`;
+  return{f:svg(s,'20 95 320 345'),
+  t:`<div class="step">ステップ5</div><h2>まわりを1本ずつ たどろう</h2>
+  <p>てっぺんから、右回りに1本ずつ見ていきます。</p>
+  <div class="q">ボタンをおす前に、つぎの線の長さを言いましょう。</div>
+  <button class="act" data-a="seg" ${k>=11?'disabled':''}>${k>=11?'ぜんぶ たどった！':`つぎの線（${k+1}本目）`}</button>
+  <button class="act" data-a="reset" style="background:var(--sub);border-color:var(--sub)">はじめから</button>
+  <p class="tot">${k>=11?'ぜんぶで 11本':`ここまで：${k}本`}</p>
+  <p>${SEG.slice(0,k).map(g=>`<span class="c2">${g.n}</span>`).join(' ＋ ')||'　'}</p>`}},
+ // 6
+ ()=>({f:svg(base({out:1})+SEG.map(g=>line(g,col[g.n],7)+tag(g.l[0],g.l[1],g.n+'cm',col[g.n])).join('')),
+  t:`<div class="step">ステップ6</div><h2>同じ長さで まとめよう</h2>
+  <p class="eq"><span class="c4">4cm</span> が 3本 → 4×3＝12<br><span class="c2">2cm</span> が 4本 → 2×4＝8<br><span class="c1">1cm</span> が 4本 → 1×4＝4</p>
+  <p class="eq"><span class="c4">12</span> ＋ <span class="c2">8</span> ＋ <span class="c1">4</span> ＝ ？</p>
+  <div class="q">ぜんぶで 何cm？</div>
+  <div class="ch">${[20,24,36].map(v=>`<button data-c="${v}" data-r="24">${v}cm</button>`).join('')}</div>
+  <p class="fb" id="fb"></p>`}),
+ // 7
+ ()=>{const g=(t,c)=>`<g class="s7g ${c}"><polygon class="s7tri" points="${tri(t)}" fill="var(--leaf)" fill-opacity=".75" stroke="var(--green)" stroke-width="4" stroke-linejoin="round"/><g class="s7l">${tag(300,t+h/2+20,'12cm','var(--green)')}</g></g>`;
+  let s=g(B,'s7B')+g(M,'s7M')+g(T,'s7T');
+  s+=`<path class="s7out" d="${outline}" fill="none" stroke="var(--navy)" stroke-width="4" stroke-linejoin="round" style="transition:stroke-width .6s"/>`;
+  s+=[M,T].map((t,i)=>`<g class="s7i s7i${i+1}"><polygon points="${ov(t+h/2)}" fill="none" stroke-linejoin="round"/></g>`).join('');
+  s+=`<g class="s7m1">${tag(70,y2-30,'−6cm','var(--red)')}</g><g class="s7m2">${tag(70,y1-30,'−6cm','var(--red)')}</g>`;
+  s+=`<text x="0" y="112" text-anchor="middle" font-size="18" font-weight="900" fill="var(--ink)">まわり</text><text id="s7c" x="0" y="156" text-anchor="middle" font-size="40" font-weight="900" fill="var(--navy)">36cm</text>`;
+  return{f:svg(s,'-60 -10 420 455'),
+  t:`<div class="step">ステップ7</div><h2>べつの考え方でも たしかめよう</h2>
+  <p>① ばらばらの 3まい。まわりは 12×3＝<b>36cm</b></p>
+  <p class="s7t s7t1">② 重ねて ツリーに します。中に 線が かくれました。</p>
+  <p class="s7t s7t2">③ 下の 重なりの 線は 2＋2＋2＝6（cm）。これは まわりでは ありません。</p>
+  <p class="s7t s7t3 eq">36 − 6 ＝ 30</p>
+  <p class="s7t s7t4">④ 上の 重なりの 線も 6cm。</p>
+  <p class="s7t s7t5 eq">30 − 6 ＝ <span class="c2">24</span></p>
+  <p class="s7t s7t6">⑤ のこった 線が ツリーの まわり。<br><b>36 − 6 − 6 ＝ <span class="c2">24</span>（cm）</b>。ステップ6と 同じ答えです。</p>
+  <button class="act" data-a="play7" id="b7">すすめる</button>
+  <button class="act" data-a="reset7" style="background:var(--sub);border-color:var(--sub)">はじめから</button>`}},
+ // 8
+ ()=>({f:svg(base({out:1,solid:1})+`<polygon points="${cx},${T-22} ${cx+8},${T-6} ${cx+24},${T-6} ${cx+11},${T+4} ${cx+16},${T+20} ${cx},${T+10} ${cx-16},${T+20} ${cx-11},${T+4} ${cx-24},${T-6} ${cx-8},${T-6}" fill="var(--gold)"/>`+[[150,250,'var(--red)'],[210,310,'var(--gold)'],[160,370,'var(--blue)'],[225,215,'var(--orange)']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}"/>`).join(''),'20 70 320 360'),
+  t:`<div class="step">ステップ8　まとめ</div><h2>答え</h2>
+  <p class="big">24cm</p>
+  <div class="q">わかったこと<br>・重なると、中にかくれた線は まわりに入らない。<br>・4cmの辺が「2cmと2cm」「1cmと2cmと1cm」に分かれる。<br>・たしかめは「36cmから かくれた線をひく」。</div>
+  <p>ノートに、自分の考え方を かきましょう。</p>`}),
+ // 9 発展：4まい
+ ()=>{const n=4,t0=95,tops=[...Array(n)].map((_,i)=>t0+i*h/2);
+  let p=`M${cx},${t0}`;for(let i=0;i<n-1;i++){const y=tops[i]+h;p+=` L260,${y} L220,${y}`}
+  const yb=tops[n-1]+h;p+=` L260,${yb} L100,${yb}`;for(let i=n-2;i>=0;i--){const y=tops[i]+h;p+=` L140,${y} L100,${y}`}p+=' Z';
+  let s=tops.slice().reverse().map(t=>`<polygon points="${tri(t)}" fill="var(--leaf)" fill-opacity=".75"/>`).join('');
+  s+=tops.slice(1).map(t=>`<polygon points="${ov(t)}" fill="${ans.s9?'#ffe27a':'none'}" stroke="${ans.s9?'var(--red)':'var(--green)'}" stroke-width="${ans.s9?4:2}" stroke-dasharray="${ans.s9?0:'5 5'}"/>`).join('');
+  s+=`<path d="${p}" fill="none" stroke="var(--green)" stroke-width="5" stroke-linejoin="round"/>`;
+  return{f:svg(s,'20 70 320 400'),
+  t:`<div class="step">ステップ9　チャレンジ</div><h2>じゃあ、4まい重ねたら？</h2>
+  <p>同じように、1辺2cmの正三角形が重なるように、4まいはりました。</p>
+  <div class="q">ツリーのまわりは、何cm？</div>
+  <div class="ch">${[28,30,48].map(v=>`<button data-c="${v}" data-r="30">${v}cm</button>`).join('')}</div>
+  <p class="fb" id="fb"></p>
+  ${ans.s9?`<p class="eq">12×4＝48　48 − 6 − 6 − 6 ＝ <span class="c2">30</span>（cm）</p>
+  <table><tr><th>まい数</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>まわり</th><td>12</td><td>18</td><td>24</td><td>30</td></tr></table>
+  <p>1まいふえるごとに、まわりは <b class="c2">6cm</b> ずつふえます。<br>5まいなら、何cmになるでしょう。</p>`:''}`}}
+];
+const fb={
+ 2:'せいかい！ 4＋4＋4＝12（cm）。4×3 でも 出せますね。',
+ 3:'そのとおり！ 重なったところは、中にかくれてしまいます。黄色の三角形の点線は、ツリーのまわりではありません。',
+ 4:'せいかい！ 4−2＝2（cm）。それを 左右に 分けるので 1cmずつ。',
+ 6:'せいかい！ 12＋8＋4＝24（cm）です。',
+ 9:'せいかい！ 重なりが3か所になるので、かくれた線は6cmが3つ分です。'};
+const $=i=>document.getElementById(i);
+let tm=[],k7=0;
+function draw(){
+  tm.forEach(clearTimeout);tm=[];k7=0;document.querySelector('.card').className='card';
+  const r=S[st]();$('fig').innerHTML=r.f;$('txt').innerHTML=r.t;
+  $('dots').innerHTML=S.map((_,i)=>`<button class="${i===st?'on':i<st?'done':''}" data-g="${i}" aria-label="${i?'ステップ'+i:'もんだい'}">${i||'問'}</button>`).join('');
+  $('prev').disabled=st===0;$('next').disabled=st===S.length-1;
+  if(ans['fb'+st])$('fb')&&($('fb').innerHTML=ans['fb'+st]);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g){st=+b.dataset.g;draw();return}
+  if(b.id==='prev'&&st>0){st--;draw();return}
+  if(b.id==='next'&&st<S.length-1){st++;draw();return}
+  if(b.dataset.c){
+    const ok=b.dataset.c===b.dataset.r;
+    if(ok){if(st===3)ans.hide=1;if(st===4)ans.s4=1;if(st===9)ans.s9=1}
+    ans['fb'+st]=ok?`<span class="ok">${fb[st]}</span>`:`<span class="ng">ざんねん。もう一度 考えましょう。</span>`;
+    draw();return}
+  const a=b.dataset.a;
+  if(a==='trace'){const p=document.getElementById('tr');p.style.transition='none';p.style.strokeDashoffset=100;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 3s linear';p.style.strokeDashoffset=0;
+    ans['fb'+st]='ぐるっと1しゅう。外がわの線だけが「まわり」です。中の点線は入りません。';$('fb').textContent=ans['fb'+st]}
+  if(a==='seg'&&k<11){k++;draw()}
+  if(a==='reset'){k=0;draw()}
+  if(a==='play7'&&k7<6){k7++;document.querySelector('.card').classList.add('p'+k7);const n=[36,36,36,30,30,24,24][k7],c=$('s7c');c.textContent=n+'cm';c.setAttribute('fill',k7>=6?'var(--red)':'var(--navy)');if(k7>=6)b.disabled=true}
+  if(a==='reset7'){k7=0;draw()}
+  if(a==='len'&&k0<3){k0++;draw()}
+});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&st<S.length-1){st++;draw()}if(e.key==='ArrowLeft'&&st>0){st--;draw()}});
+draw();
+}
+</script>
+</body>
+</html>
