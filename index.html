@@ -112,9 +112,8 @@ const S=[
   P.slice(0,k0).forEach(p=>f+=line(p,'var(--red)',8)+tag(p.l[0],p.l[1],p.t,'var(--red)'));
   return{f:svg(f,'20 95 320 360'),
   t:`<div class="step">もんだい</div>
-  <p style="font-weight:900">1辺（ぺん）4cmの 正三角形の 紙（かみ）3まいを、たてに ずらして はり、ツリーを 作りました。<br>重なった ところは、どちらも 1辺2cmの 正三角形です。</p>
+  <p style="font-weight:900">1辺（ぺん）4cmの 正三角形の 紙3まいを、たてに ずらして はり、ツリーを 作りました。<br>重なった ところは、どちらも 1辺2cmの 正三角形です。</p>
   <div class="q" style="font-size:1.25em;text-align:center">ツリーの まわりの 長さは 何cm？</div>
-  <p>まず、自分で 考えて ノートに かきましょう。</p>
   <button class="act" data-a="len" ${k0>=3?'disabled':''}>${['長さを 見る','つぎの 長さ','つぎの 長さ','ぜんぶ 見た'][k0]}</button>`}},
  // 1
  ()=>({f:svg(base({dash:1,out:1})+`<path id="tr" d="${outline}" fill="none" stroke="var(--red)" stroke-width="8" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><text x="${cx}" y="${y3+30}" text-anchor="middle" font-size="16" font-weight="900" fill="var(--ink)">4cm</text>`),
@@ -191,8 +190,7 @@ const S=[
  ()=>({f:svg(base({out:1,solid:1})+`<polygon points="${cx},${T-22} ${cx+8},${T-6} ${cx+24},${T-6} ${cx+11},${T+4} ${cx+16},${T+20} ${cx},${T+10} ${cx-16},${T+20} ${cx-11},${T+4} ${cx-24},${T-6} ${cx-8},${T-6}" fill="var(--gold)"/>`+[[150,250,'var(--red)'],[210,310,'var(--gold)'],[160,370,'var(--blue)'],[225,215,'var(--orange)']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}"/>`).join(''),'20 70 320 360'),
   t:`<div class="step">ステップ8　まとめ</div><h2>答え</h2>
   <p class="big">24cm</p>
-  <div class="q">わかったこと<br>・重なると、中にかくれた線は まわりに入らない。<br>・4cmの辺が「2cmと2cm」「1cmと2cmと1cm」に分かれる。<br>・たしかめは「36cmから かくれた線をひく」。</div>
-  <p>ノートに、自分の考え方を かきましょう。</p>`}),
+  <div class="q">わかったこと<br>・重なると、中にかくれた線は まわりに入らない。<br>・4cmの辺が「2cmと2cm」「1cmと2cmと1cm」に分かれる。<br>・たしかめは「36cmから かくれた線をひく」。</div>`}),
  // 9 発展：4まい
  ()=>{const n=4,t0=95,tops=[...Array(n)].map((_,i)=>t0+i*h/2);
   let p=`M${cx},${t0}`;for(let i=0;i<n-1;i++){const y=tops[i]+h;p+=` L260,${y} L220,${y}`}
